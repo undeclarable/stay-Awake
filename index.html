@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayAwake — Eye Alarm</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Permission Page -->
+
+<div class="permission-screen" id="permScreen">
+  <div class="perm-icon">👁️</div>
+  <div class="perm-title">StayAwake</div>
+  <div class="perm-sub">
+    Uses your camera to detect when your eyes close for too long — then wakes you up.
+    <br><br>
+    No data is recorded or sent anywhere. All processing happens locally on your device.
+  </div>
+  <button class="perm-btn" id="startCameraBtn">Enable Camera</button>
+  <div class="model-status" id="modelStatus">Loading eye detection model...</div>
+  <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
+</div>
+
+<!-- Alarm Flash -->
+
+<div class="alarm-flash" id="alarmFlash"></div>
+
+<!-- Network Error -->
+
+
+<div class="net-overlay" id="netOverlay">
+  <div class="net-card">
+    <div class="net-icon">📡</div>
+    <div class="net-title">NO CONNECTION</div>
+    <div class="net-sub">Failed to load the eye detection model.<br>Check your internet and try again.</div>
+    <div class="net-attempts" id="netAttempts"></div>
+    <button class="net-retry-btn" id="netRetryBtn">↩ Retry</button>
+  </div>
+</div>
+
+<!-- Main App -->
+
+<div class="container">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">👁</div>
+      <div class="logo-text">Stay<span>Awake</span></div>
+    </div>
+    <div class="status-pill" id="statusPill">
+      <div class="status-dot"></div>
+      <span id="statusText">STANDBY</span>
+    </div>
+  </header>
+
+  <div class="main-grid">
+
+    <!-- Camera -->
+
+    <div class="camera-panel" id="cameraPanel">
+      <div class="camera-wrap">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay-canvas"></canvas>
+        <div class="sleep-overlay" id="sleepOverlay">
+          <div class="sleep-icon">😴</div>
+          <div class="sleep-label">Eyes Closed</div>
+        </div>
+      </div>
+      <div class="camera-footer">
+        <div class="eye-bar-wrap">
+          <div class="eye-bar-label">Eye Openness</div>
+          <div class="eye-bar"><div class="eye-bar-fill" id="eyeBarFill"></div></div>
+          <div class="eye-ratio-text" id="earText">EAR: —</div>
+        </div>
+        <div class="no-face" id="noFaceWarn">⚠ No face</div>
+      </div>
+    </div>
+
+    <!-- Side panel -->
+     
+    <div class="side-panel">
+      <div class="card">
+        <div class="card-title">Eyes Closed For</div>
+        <div class="timer-display" id="timerDisplay">0.0s</div>
+        <div class="timer-sub">ALARM AT <span id="thresholdLabel">3.0s</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Alarm Threshold</div>
+        <div class="slider-wrap">
+          <div class="slider-row">
+            <span style="font-size:13px;color:var(--muted)">Seconds before alarm</span>
+            <span class="slider-val" id="sliderVal">3s</span>
+          </div>
+          <input type="range" id="thresholdSlider" min="1" max="10" step="0.5" value="3">
+        </div>
+        <div class="card-title" style="margin-top:16px;margin-bottom:8px">Sensitivity</div>
+        <div class="sens-buttons">
+          <button class="sens-btn" data-val="0.22">Low</button>
+          <button class="sens-btn active" data-val="0.25">Medium</button>
+          <button class="sens-btn" data-val="0.29">High</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Session Stats</div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="alarmCount">0</div>
+            <div class="stat-label">Alarms</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="sessionTime">0:00</div>
+            <div class="stat-label">Session</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="main-btn start" id="mainBtn">▶ Start Monitoring</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mediapipe/0.10.9/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="script.js"></script>
+</body>
+</html>
